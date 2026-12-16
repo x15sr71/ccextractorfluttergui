@@ -138,6 +138,8 @@ class SettingsModel {
   String unixts;
   bool ucla;
   bool nospupngocr;
+  bool ocrLineSplit;
+  bool noOcrBlacklist;
   bool listTracks;
   String outputField;
   String sccFramerate;
@@ -253,6 +255,8 @@ class SettingsModel {
     this.unixts = '',
     this.ucla = false,
     this.nospupngocr = false,
+    this.ocrLineSplit = false,
+    this.noOcrBlacklist = false,
     this.listTracks = false,
     this.outputField = 'auto/default',
     this.sccFramerate = 'auto/default',
@@ -369,6 +373,8 @@ class SettingsModel {
       'unixts': '--unixts',
       'ucla': '--ucla',
       'nospupngocr': '--no-spupngocr',
+      'ocrLineSplit': '--ocr-line-split',
+      'noOcrBlacklist': '--no-ocr-blacklist',
       'listTracks': '-L',
       'outputField': '--output-field',
       'sccFramerate': '--scc-framerate',
@@ -513,6 +519,8 @@ class SettingsModel {
     String? unixts,
     bool? ucla,
     bool? nospupngocr,
+    bool? ocrLineSplit,
+    bool? noOcrBlacklist,
     bool? listTracks,
     String? outputField,
     String? sccFramerate,
@@ -632,6 +640,8 @@ class SettingsModel {
       unixts: unixts ?? this.unixts,
       ucla: ucla ?? this.ucla,
       nospupngocr: nospupngocr ?? this.nospupngocr,
+      ocrLineSplit: ocrLineSplit ?? this.ocrLineSplit,
+      noOcrBlacklist: noOcrBlacklist ?? this.noOcrBlacklist,
       listTracks: listTracks ?? this.listTracks,
       outputField: outputField ?? this.outputField,
       sccFramerate: sccFramerate ?? this.sccFramerate,
@@ -751,6 +761,8 @@ class SettingsModel {
       'unixts': unixts,
       'ucla': ucla,
       'nospupngocr': nospupngocr,
+      'ocrLineSplit': ocrLineSplit,
+      'noOcrBlacklist': noOcrBlacklist,
       'listTracks': listTracks,
       'outputField': outputField,
       'sccFramerate': sccFramerate,
@@ -870,6 +882,8 @@ class SettingsModel {
       unixts: map['unixts'] ?? '',
       ucla: map['ucla'] ?? false,
       nospupngocr: map['nospupngocr'] ?? false,
+      ocrLineSplit: map['ocrLineSplit'] ?? false,
+      noOcrBlacklist: map['noOcrBlacklist'] ?? false,
       listTracks: map['listTracks'] ?? false,
       outputField: map['outputField'] ?? 'auto/default',
       sccFramerate: map['sccFramerate'] ?? 'auto/default',
@@ -883,7 +897,7 @@ class SettingsModel {
 
   @override
   String toString() {
-    return 'SettingsModel(out: $out, inp: $inp, outputfilename: $outputfilename, fixptsjumps: $fixptsjumps, append: $append, service: $service, outInterval: $outInterval, segmentonkeyonly: $segmentonkeyonly, goptime: $goptime, nogoptime: $nogoptime, fixpadding: $fixpadding, freqEs15: $freqEs15, stream: $stream, videoedited: $videoedited, usepicorder: $usepicorder, myth: $myth, nomyth: $nomyth, wtvconvertfix: $wtvconvertfix, wtvmpeg2: $wtvmpeg2, program_number: $program_number, autoprogram: $autoprogram, multiprogram: $multiprogram, streamtype: $streamtype, hauppauge: $hauppauge, mp4vidtrack: $mp4vidtrack, noautotimeref: $noautotimeref, noscte20: $noscte20, webvttcss: $webvttcss, analyzevideo: $analyzevideo, timestampMap: $timestampMap, nolevdist: $nolevdist, minlevdist: $minlevdist, maxlevdist: $maxlevdist, chapters: $chapters, bom: $bom, nobom: $nobom, encoder: $encoder, nofontcolor: $nofontcolor, nohtmlescape: $nohtmlescape, notypesetting: $notypesetting, trim: $trim, defaultcolor: $defaultcolor, sentencecap: $sentencecap, capFile: $capFile, kf: $kf, profanityFile: $profanityFile, splitbysentence: $splitbysentence, datets: $datets, sects: $sects, latrusmap: $latrusmap, xds: $xds, lf: $lf, df: $df, autodash: $autodash, xmltv: $xmltv, xmltvliveinterval: $xmltvliveinterval, xmltvoutputinterval: $xmltvoutputinterval, xmltvonlycurrent: $xmltvonlycurrent, sem: $sem, dvblang: $dvblang, mkvlang: $mkvlang, ocrlang: $ocrlang, quant: $quant, oem: $oem, bufferinput: $bufferinput, nobufferinput: $nobufferinput, buffersize: $buffersize, koc: $koc, dru: $dru, norollup: $norollup, rollUp: $rollUp, delay: $delay, startat: $startat, endat: $endat, codec: $codec, nocodec: $nocodec, startcreditstext: $startcreditstext, startcreditsnotbefore: $startcreditsnotbefore, startcreditsnotafter: $startcreditsnotafter, startcreditsforatleast: $startcreditsforatleast, startcreditsforatmost: $startcreditsforatmost, endcreditstext: $endcreditstext, endcreditsforatleast: $endcreditsforatleast, endcreditsforatmost: $endcreditsforatmost, tpage: $tpage, tpagesAll: $tpagesAll, teletext: $teletext, noteletext: $noteletext, hardsubx: $hardsubx, tickertext: $tickertext, ocrMode: $ocrMode, subcolor: $subcolor, minSubDuration: $minSubDuration, detectItalics: $detectItalics, confThresh: $confThresh, whiteThresh: $whiteThresh, splitMode: $splitMode, hcc: $hcc, psm: $psm, spupngFont: $spupngFont, spupngItalicsFont: $spupngItalicsFont, forceflush: $forceflush, screenfuls: $screenfuls, unixts: $unixts, ucla: $ucla, nospupngocr: $nospupngocr, listTracks: $listTracks, outputField: $outputField, sccFramerate: $sccFramerate, sccAccurateTiming: $sccAccurateTiming, cc2: $cc2, tverbose: $tverbose, customtxt: $customtxt, ttxtforcelatin: $ttxtforcelatin)';
+    return 'SettingsModel(out: $out, inp: $inp, outputfilename: $outputfilename, fixptsjumps: $fixptsjumps, append: $append, service: $service, outInterval: $outInterval, segmentonkeyonly: $segmentonkeyonly, goptime: $goptime, nogoptime: $nogoptime, fixpadding: $fixpadding, freqEs15: $freqEs15, stream: $stream, videoedited: $videoedited, usepicorder: $usepicorder, myth: $myth, nomyth: $nomyth, wtvconvertfix: $wtvconvertfix, wtvmpeg2: $wtvmpeg2, program_number: $program_number, autoprogram: $autoprogram, multiprogram: $multiprogram, streamtype: $streamtype, hauppauge: $hauppauge, mp4vidtrack: $mp4vidtrack, noautotimeref: $noautotimeref, noscte20: $noscte20, webvttcss: $webvttcss, analyzevideo: $analyzevideo, timestampMap: $timestampMap, nolevdist: $nolevdist, minlevdist: $minlevdist, maxlevdist: $maxlevdist, chapters: $chapters, bom: $bom, nobom: $nobom, encoder: $encoder, nofontcolor: $nofontcolor, nohtmlescape: $nohtmlescape, notypesetting: $notypesetting, trim: $trim, defaultcolor: $defaultcolor, sentencecap: $sentencecap, capFile: $capFile, kf: $kf, profanityFile: $profanityFile, splitbysentence: $splitbysentence, datets: $datets, sects: $sects, latrusmap: $latrusmap, xds: $xds, lf: $lf, df: $df, autodash: $autodash, xmltv: $xmltv, xmltvliveinterval: $xmltvliveinterval, xmltvoutputinterval: $xmltvoutputinterval, xmltvonlycurrent: $xmltvonlycurrent, sem: $sem, dvblang: $dvblang, mkvlang: $mkvlang, ocrlang: $ocrlang, quant: $quant, oem: $oem, bufferinput: $bufferinput, nobufferinput: $nobufferinput, buffersize: $buffersize, koc: $koc, dru: $dru, norollup: $norollup, rollUp: $rollUp, delay: $delay, startat: $startat, endat: $endat, codec: $codec, nocodec: $nocodec, startcreditstext: $startcreditstext, startcreditsnotbefore: $startcreditsnotbefore, startcreditsnotafter: $startcreditsnotafter, startcreditsforatleast: $startcreditsforatleast, startcreditsforatmost: $startcreditsforatmost, endcreditstext: $endcreditstext, endcreditsforatleast: $endcreditsforatleast, endcreditsforatmost: $endcreditsforatmost, tpage: $tpage, tpagesAll: $tpagesAll, teletext: $teletext, noteletext: $noteletext, hardsubx: $hardsubx, tickertext: $tickertext, ocrMode: $ocrMode, subcolor: $subcolor, minSubDuration: $minSubDuration, detectItalics: $detectItalics, confThresh: $confThresh, whiteThresh: $whiteThresh, splitMode: $splitMode, hcc: $hcc, psm: $psm, spupngFont: $spupngFont, spupngItalicsFont: $spupngItalicsFont, forceflush: $forceflush, screenfuls: $screenfuls, unixts: $unixts, ucla: $ucla, nospupngocr: $nospupngocr, ocrLineSplit: $ocrLineSplit, noOcrBlacklist: $noOcrBlacklist, listTracks: $listTracks, outputField: $outputField, sccFramerate: $sccFramerate, sccAccurateTiming: $sccAccurateTiming, cc2: $cc2, tverbose: $tverbose, customtxt: $customtxt, ttxtforcelatin: $ttxtforcelatin)';
   }
 
   @override
@@ -997,6 +1011,8 @@ class SettingsModel {
         other.unixts == unixts &&
         other.ucla == ucla &&
         other.nospupngocr == nospupngocr &&
+        other.ocrLineSplit == ocrLineSplit &&
+        other.noOcrBlacklist == noOcrBlacklist &&
         other.listTracks == listTracks &&
         other.outputField == outputField &&
         other.sccFramerate == sccFramerate &&
@@ -1115,6 +1131,8 @@ class SettingsModel {
         unixts.hashCode ^
         ucla.hashCode ^
         nospupngocr.hashCode ^
+        ocrLineSplit.hashCode ^
+        noOcrBlacklist.hashCode ^
         listTracks.hashCode ^
         outputField.hashCode ^
         sccFramerate.hashCode ^

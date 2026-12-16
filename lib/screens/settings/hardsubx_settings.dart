@@ -259,6 +259,36 @@ class HardSubxSettingsScreen extends StatelessWidget {
                           );
                     },
                   ),
+                  CustomSwitchListTile(
+                    title: 'OCR line split',
+                    subtitle:
+                        'Split subtitle images into lines and OCR each one as a single text line (PSM 7). Can improve accuracy for multi-line bitmap subtitles (VOBSUB, DVD, DVB).',
+                    value: state.settingsModel.ocrLineSplit,
+                    onTap: (value) {
+                      context.read<SettingsBloc>().add(
+                            SettingsUpdatedEvent(
+                              state.settingsModel.copyWith(
+                                ocrLineSplit: value,
+                              ),
+                            ),
+                          );
+                    },
+                  ),
+                  CustomSwitchListTile(
+                    title: 'Disable OCR blacklist',
+                    subtitle:
+                        'Allow characters like |, \\, ` and _ that are blacklisted by default because they are often misrecognized.',
+                    value: state.settingsModel.noOcrBlacklist,
+                    onTap: (value) {
+                      context.read<SettingsBloc>().add(
+                            SettingsUpdatedEvent(
+                              state.settingsModel.copyWith(
+                                noOcrBlacklist: value,
+                              ),
+                            ),
+                          );
+                    },
+                  ),
                   CustomTextField(
                     title: 'DVB lang',
                     subtitle:

@@ -8,6 +8,7 @@ import 'package:ccxgui/models/settings_model.dart';
 import 'package:ccxgui/repositories/settings_repository.dart';
 import 'package:ccxgui/screens/settings/components/custom_dropdown.dart';
 import 'package:ccxgui/screens/settings/components/custom_textfield.dart';
+import 'package:ccxgui/screens/settings/hardsubx_settings.dart';
 import 'package:ccxgui/screens/settings/input_settings.dart';
 import 'package:ccxgui/screens/settings/output_settings.dart';
 
@@ -145,5 +146,17 @@ void main() {
 
     expect(params(bloc), containsAllInOrder(['--scc-framerate', '25']));
     expect(params(bloc), contains('--scc-accurate-timing'));
+  });
+
+  testWidgets('OCR line split and blacklist switches emit their flags',
+      (tester) async {
+    final bloc = await pumpScreen(tester, HardSubxSettingsScreen());
+    expect(params(bloc), isNot(contains('--ocr-line-split')));
+
+    await toggle(tester, 'OCR line split');
+    await toggle(tester, 'Disable OCR blacklist');
+
+    expect(
+        params(bloc), containsAll(['--ocr-line-split', '--no-ocr-blacklist']));
   });
 }
