@@ -9,6 +9,30 @@ import 'package:ccxgui/bloc/settings_bloc/settings_bloc.dart';
 import 'package:ccxgui/screens/dashboard/components/custom_snackbar.dart';
 import 'package:ccxgui/utils/constants.dart';
 
+/// Extensions the file picker accepts. Windows filters on these alone (it
+/// ignores mimeTypes), so every input format the GUI offers needs its
+/// extension here or its files can't be selected.
+const List<String> pickableExtensions = [
+  'dvr-ms',
+  'm2v',
+  'mpg',
+  'ts',
+  'wtv',
+  'mp4',
+  'mpg2',
+  'vob',
+  'mkv',
+  'mxf',
+  'asf',
+  'bin',
+  'raw',
+  'm2ts',
+  // Scenarist Closed Caption files are plain text, so they match
+  // neither video/* nor any extension above. Without this entry the
+  // 'scc' input format is unreachable from the file picker.
+  'scc',
+];
+
 class AddFilesButton extends StatelessWidget {
   const AddFilesButton({super.key});
 
@@ -17,22 +41,7 @@ class AddFilesButton extends StatelessWidget {
       acceptedTypeGroups: [
         XTypeGroup(
           label: 'Video',
-          extensions: [
-            'dvr-ms',
-            'm2v',
-            'mpg',
-            'ts',
-            'wtv',
-            'mp4',
-            'mpg2',
-            'vob',
-            'mkv',
-            'mxf',
-            // Scenarist Closed Caption files are plain text, so they match
-            // neither video/* nor any extension above. Without this entry the
-            // 'scc' input format is unreachable from the file picker.
-            'scc',
-          ],
+          extensions: pickableExtensions,
           mimeTypes: ['video/*'],
         ),
       ],

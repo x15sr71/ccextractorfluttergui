@@ -6,12 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ccxgui/bloc/settings_bloc/settings_bloc.dart';
 import 'package:ccxgui/models/settings_model.dart';
 import 'package:ccxgui/repositories/settings_repository.dart';
+import 'package:ccxgui/screens/dashboard/components/add_files.dart';
 import 'package:ccxgui/screens/settings/basic_settings.dart';
 import 'package:ccxgui/screens/settings/components/custom_dropdown.dart';
 import 'package:ccxgui/screens/settings/components/custom_textfield.dart';
 import 'package:ccxgui/screens/settings/hardsubx_settings.dart';
 import 'package:ccxgui/screens/settings/input_settings.dart';
 import 'package:ccxgui/screens/settings/output_settings.dart';
+import 'package:ccxgui/utils/constants.dart';
 
 /// Keeps settings in memory: widget tests have no path_provider plugin.
 class _MemoryRepository extends SettingsRepository {
@@ -173,5 +175,12 @@ void main() {
     await choose(tester, 'Output file format', 'srt');
     expect(find.text('Report format'), findsNothing);
     expect(params(bloc), isNot(contains('--report-format')));
+  });
+
+  test('every input format named after an extension can be picked', () {
+    // es and ps streams have no extension of their own.
+    final named = inputFormats
+        .where((format) => !{'auto/default', 'es', 'ps'}.contains(format));
+    expect(pickableExtensions, containsAll(named));
   });
 }
