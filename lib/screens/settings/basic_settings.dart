@@ -92,10 +92,30 @@ class BasicSettingsScreen extends StatelessWidget {
                               SettingsUpdatedEvent(
                                 state.settingsModel.copyWith(
                                   out: newValue,
+                                  // --report-format only means something for --out=report
+                                  reportFormat: newValue == 'report'
+                                      ? state.settingsModel.reportFormat
+                                      : 'auto/default',
                                 ),
                               ),
                             ),
                   ),
+                  if (state.settingsModel.out == 'report')
+                    CustomDropDown(
+                      title: 'Report format',
+                      subtitle:
+                          'Format of the report: plain text by default, or JSON for scripts.',
+                      value: state.settingsModel.reportFormat,
+                      items: reportFormat,
+                      onChanged: (String newValue) =>
+                          context.read<SettingsBloc>().add(
+                                SettingsUpdatedEvent(
+                                  state.settingsModel.copyWith(
+                                    reportFormat: newValue,
+                                  ),
+                                ),
+                              ),
+                    ),
                   CustomSwitchListTile(
                     title: 'Append',
                     subtitle:

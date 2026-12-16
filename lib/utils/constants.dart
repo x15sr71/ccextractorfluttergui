@@ -111,6 +111,12 @@ List<String> sccFramerate = [
   '30',
 ];
 
+/// --report-format values; the default is the plain-text report
+List<String> reportFormat = [
+  'auto/default',
+  'json',
+];
+
 /// Input formats
 List<String> inputFormats = [
   'auto/default',

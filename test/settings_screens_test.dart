@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ccxgui/bloc/settings_bloc/settings_bloc.dart';
 import 'package:ccxgui/models/settings_model.dart';
 import 'package:ccxgui/repositories/settings_repository.dart';
+import 'package:ccxgui/screens/settings/basic_settings.dart';
 import 'package:ccxgui/screens/settings/components/custom_dropdown.dart';
 import 'package:ccxgui/screens/settings/components/custom_textfield.dart';
 import 'package:ccxgui/screens/settings/hardsubx_settings.dart';
@@ -158,5 +159,19 @@ void main() {
 
     expect(
         params(bloc), containsAll(['--ocr-line-split', '--no-ocr-blacklist']));
+  });
+
+  testWidgets('report format appears for --out=report and resets without it',
+      (tester) async {
+    final bloc = await pumpScreen(tester, BasicSettingsScreen());
+    expect(find.text('Report format'), findsNothing);
+
+    await choose(tester, 'Output file format', 'report');
+    await choose(tester, 'Report format', 'json');
+    expect(params(bloc), containsAllInOrder(['--report-format', 'json']));
+
+    await choose(tester, 'Output file format', 'srt');
+    expect(find.text('Report format'), findsNothing);
+    expect(params(bloc), isNot(contains('--report-format')));
   });
 }
