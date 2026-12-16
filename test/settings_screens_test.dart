@@ -6,8 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ccxgui/bloc/settings_bloc/settings_bloc.dart';
 import 'package:ccxgui/models/settings_model.dart';
 import 'package:ccxgui/repositories/settings_repository.dart';
+import 'package:ccxgui/screens/settings/components/custom_dropdown.dart';
 import 'package:ccxgui/screens/settings/components/custom_textfield.dart';
 import 'package:ccxgui/screens/settings/input_settings.dart';
+import 'package:ccxgui/screens/settings/output_settings.dart';
 
 /// Keeps settings in memory: widget tests have no path_provider plugin.
 class _MemoryRepository extends SettingsRepository {
@@ -76,6 +78,15 @@ Future<void> enterText(WidgetTester tester, String title, String text) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> choose(WidgetTester tester, String title, String item) async {
+  final dropdown = await showTile(tester, title, type: CustomDropDown);
+  await tester.tap(find.descendant(
+      of: dropdown, matching: find.byType(DropdownButton<String>)));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(item).last);
+  await tester.pumpAndSettle();
+}
+
 SettingsModel model(SettingsBloc bloc) =>
     (bloc.state as CurrentSettingsState).settingsModel;
 
@@ -122,5 +133,17 @@ void main() {
     await enterText(tester, 'Teletext page', '888');
     expect(model(bloc).tpagesAll, false);
     expect(params(bloc), isNot(contains('--tpages-all')));
+  });
+
+  testWidgets('SCC frame rate and accurate timing emit their flags',
+      (tester) async {
+    final bloc = await pumpScreen(tester, OutputSettingsScreen());
+    expect(params(bloc), isNot(contains('--scc-framerate')));
+
+    await choose(tester, 'SCC frame rate', '25');
+    await toggle(tester, 'SCC accurate timing');
+
+    expect(params(bloc), containsAllInOrder(['--scc-framerate', '25']));
+    expect(params(bloc), contains('--scc-accurate-timing'));
   });
 }

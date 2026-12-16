@@ -101,6 +101,16 @@ List<String> outputField = [
   'both',
 ];
 
+/// SCC frame rates accepted by --scc-framerate; anything else silently falls back to 29.97
+List<String> sccFramerate = [
+  'auto/default',
+  '23.976',
+  '24',
+  '25',
+  '29.97',
+  '30',
+];
+
 /// Input formats
 List<String> inputFormats = [
   'auto/default',

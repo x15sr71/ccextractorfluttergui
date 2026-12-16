@@ -865,6 +865,38 @@ class OutputSettingsScreen extends StatelessWidget {
                     },
                     controller: endcreditsforatmost,
                   ),
+                  CustomDivider(title: 'SCC settings'),
+                  CustomDropDown(
+                    title: 'SCC frame rate',
+                    subtitle:
+                        'Frame rate for SCC input parsing and output encoding (default 29.97).',
+                    value: state.settingsModel.sccFramerate,
+                    items: sccFramerate,
+                    onChanged: (String newValue) {
+                      context.read<SettingsBloc>().add(
+                            SettingsUpdatedEvent(
+                              state.settingsModel.copyWith(
+                                sccFramerate: newValue,
+                              ),
+                            ),
+                          );
+                    },
+                  ),
+                  CustomSwitchListTile(
+                    title: 'SCC accurate timing',
+                    subtitle:
+                        'Pre-load captions ahead of their display time based on EIA-608 bandwidth, preventing caption collisions (YouTube and broadcast compliance).',
+                    value: state.settingsModel.sccAccurateTiming,
+                    onTap: (value) {
+                      context.read<SettingsBloc>().add(
+                            SettingsUpdatedEvent(
+                              state.settingsModel.copyWith(
+                                sccAccurateTiming: value,
+                              ),
+                            ),
+                          );
+                    },
+                  ),
                   CustomDivider(title: 'SPUPNG font options'),
                   CustomGetFilePathButton(
                     title: 'SPUPNG Font',
