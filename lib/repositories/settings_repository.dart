@@ -68,7 +68,8 @@ class SettingsRepository {
     );
 
     settings.enabledtextfields.forEach((param) {
-      if (!{'encoder', 'rollUp', 'out', 'inp'}.contains(param.keys.first)) {
+      if (!{'encoder', 'rollUp', 'out', 'inp', 'tpage'}
+          .contains(param.keys.first)) {
         // no --encoder direct --latin1 or --utf8
         // --out=format // no space
         paramsList.add(SettingsModel.paramsLookUpMap[param.keys.first]!);
@@ -76,6 +77,13 @@ class SettingsRepository {
       if (param.keys.first == 'outputfilename' && filePath.isNotEmpty) {
         paramsList.add(
             '${filePath.substring(0, filePath.lastIndexOf(RegExp(r'(\\|\/)')))}/${param.values.first}');
+      } else if (param.keys.first == 'tpage') {
+        // --tpage is repeatable, not comma-delimited: "891,892" -> --tpage 891 --tpage 892
+        paramsList.addAll(param.values.first
+            .split(',')
+            .map((page) => page.trim())
+            .where((page) => page.isNotEmpty)
+            .expand((page) => ['--tpage', page]));
       } else if ({'encoder', 'rollUp'}.contains(param.keys.first)) {
         paramsList.add('--' + param.values.first);
       } else if (param.keys.first == 'out' || param.keys.first == 'inp') {

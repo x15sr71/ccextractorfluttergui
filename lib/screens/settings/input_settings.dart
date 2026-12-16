@@ -350,16 +350,35 @@ class InputSettingsScreen extends StatelessWidget {
                   CustomTextField(
                     title: 'Teletext page',
                     subtitle:
-                        'Use this page for subtitles, for example in Spain the page is always 888',
-                    intOnly: true,
+                        'Use this page for subtitles, for example in Spain the page is always 888. Separate several pages with commas (891,892); each goes to its own file.',
                     onEditingComplete: () => context.read<SettingsBloc>().add(
                           SaveSettingsEvent(
                             state.settingsModel.copyWith(
                               tpage: tpageController.text,
+                              tpagesAll: tpageController.text.trim().isEmpty
+                                  ? state.settingsModel.tpagesAll
+                                  : false,
                             ),
                           ),
                         ),
                     controller: tpageController,
+                  ),
+                  CustomSwitchListTile(
+                    title: 'All teletext pages',
+                    subtitle:
+                        'Extract every teletext subtitle page found in the stream, each to its own file (_pNNN suffix).',
+                    value: state.settingsModel.tpagesAll,
+                    onTap: (bool value) {
+                      context.read<SettingsBloc>().add(
+                            SettingsUpdatedEvent(
+                              state.settingsModel.copyWith(
+                                tpagesAll: value,
+                                // ccextractor silently prefers --tpage; never send both
+                                tpage: value ? '' : state.settingsModel.tpage,
+                              ),
+                            ),
+                          );
+                    },
                   ),
                   CustomSwitchListTile(
                     title: 'Teletext mode',

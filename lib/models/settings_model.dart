@@ -109,6 +109,7 @@ class SettingsModel {
 
   // Teletext related options:
   String tpage;
+  bool tpagesAll;
   bool teletext;
   bool noteletext;
 
@@ -229,6 +230,7 @@ class SettingsModel {
     this.endcreditsforatleast = '',
     this.endcreditsforatmost = '',
     this.tpage = '',
+    this.tpagesAll = false,
     this.teletext = false,
     this.noteletext = false,
     this.hardsubx = false,
@@ -342,6 +344,7 @@ class SettingsModel {
       'endcreditsforatleast': '--endcreditsforatleast',
       'endcreditsforatmost': '--endcreditsforatmost',
       'tpage': '--tpage',
+      'tpagesAll': '--tpages-all',
       'teletext': '--teletext',
       'noteletext': '--no-teletext',
       'hardsubx': '--hardsubx',
@@ -483,6 +486,7 @@ class SettingsModel {
     String? endcreditsforatleast,
     String? endcreditsforatmost,
     String? tpage,
+    bool? tpagesAll,
     bool? teletext,
     bool? noteletext,
     bool? hardsubx,
@@ -599,6 +603,7 @@ class SettingsModel {
       endcreditsforatleast: endcreditsforatleast ?? this.endcreditsforatleast,
       endcreditsforatmost: endcreditsforatmost ?? this.endcreditsforatmost,
       tpage: tpage ?? this.tpage,
+      tpagesAll: tpagesAll ?? this.tpagesAll,
       teletext: teletext ?? this.teletext,
       noteletext: noteletext ?? this.noteletext,
       hardsubx: hardsubx ?? this.hardsubx,
@@ -715,6 +720,7 @@ class SettingsModel {
       'endcreditsforatleast': endcreditsforatleast,
       'endcreditsforatmost': endcreditsforatmost,
       'tpage': tpage,
+      'tpagesAll': tpagesAll,
       'teletext': teletext,
       'noteletext': noteletext,
       'hardsubx': hardsubx,
@@ -831,6 +837,7 @@ class SettingsModel {
       endcreditsforatleast: map['endcreditsforatleast'],
       endcreditsforatmost: map['endcreditsforatmost'],
       tpage: map['tpage'],
+      tpagesAll: map['tpagesAll'] ?? false,
       teletext: map['teletext'],
       noteletext: map['noteletext'],
       hardsubx: map['hardsubx'],
@@ -862,7 +869,7 @@ class SettingsModel {
 
   @override
   String toString() {
-    return 'SettingsModel(out: $out, inp: $inp, outputfilename: $outputfilename, fixptsjumps: $fixptsjumps, append: $append, service: $service, outInterval: $outInterval, segmentonkeyonly: $segmentonkeyonly, goptime: $goptime, nogoptime: $nogoptime, fixpadding: $fixpadding, freqEs15: $freqEs15, stream: $stream, videoedited: $videoedited, usepicorder: $usepicorder, myth: $myth, nomyth: $nomyth, wtvconvertfix: $wtvconvertfix, wtvmpeg2: $wtvmpeg2, program_number: $program_number, autoprogram: $autoprogram, multiprogram: $multiprogram, streamtype: $streamtype, hauppauge: $hauppauge, mp4vidtrack: $mp4vidtrack, noautotimeref: $noautotimeref, noscte20: $noscte20, webvttcss: $webvttcss, analyzevideo: $analyzevideo, timestampMap: $timestampMap, nolevdist: $nolevdist, minlevdist: $minlevdist, maxlevdist: $maxlevdist, chapters: $chapters, bom: $bom, nobom: $nobom, encoder: $encoder, nofontcolor: $nofontcolor, nohtmlescape: $nohtmlescape, notypesetting: $notypesetting, trim: $trim, defaultcolor: $defaultcolor, sentencecap: $sentencecap, capFile: $capFile, kf: $kf, profanityFile: $profanityFile, splitbysentence: $splitbysentence, datets: $datets, sects: $sects, latrusmap: $latrusmap, xds: $xds, lf: $lf, df: $df, autodash: $autodash, xmltv: $xmltv, xmltvliveinterval: $xmltvliveinterval, xmltvoutputinterval: $xmltvoutputinterval, xmltvonlycurrent: $xmltvonlycurrent, sem: $sem, dvblang: $dvblang, mkvlang: $mkvlang, ocrlang: $ocrlang, quant: $quant, oem: $oem, bufferinput: $bufferinput, nobufferinput: $nobufferinput, buffersize: $buffersize, koc: $koc, dru: $dru, norollup: $norollup, rollUp: $rollUp, delay: $delay, startat: $startat, endat: $endat, codec: $codec, nocodec: $nocodec, startcreditstext: $startcreditstext, startcreditsnotbefore: $startcreditsnotbefore, startcreditsnotafter: $startcreditsnotafter, startcreditsforatleast: $startcreditsforatleast, startcreditsforatmost: $startcreditsforatmost, endcreditstext: $endcreditstext, endcreditsforatleast: $endcreditsforatleast, endcreditsforatmost: $endcreditsforatmost, tpage: $tpage, teletext: $teletext, noteletext: $noteletext, hardsubx: $hardsubx, tickertext: $tickertext, ocrMode: $ocrMode, subcolor: $subcolor, minSubDuration: $minSubDuration, detectItalics: $detectItalics, confThresh: $confThresh, whiteThresh: $whiteThresh, splitMode: $splitMode, hcc: $hcc, psm: $psm, spupngFont: $spupngFont, spupngItalicsFont: $spupngItalicsFont, forceflush: $forceflush, screenfuls: $screenfuls, unixts: $unixts, ucla: $ucla, nospupngocr: $nospupngocr, listTracks: $listTracks, outputField: $outputField, cc2: $cc2, tverbose: $tverbose, customtxt: $customtxt, ttxtforcelatin: $ttxtforcelatin)';
+    return 'SettingsModel(out: $out, inp: $inp, outputfilename: $outputfilename, fixptsjumps: $fixptsjumps, append: $append, service: $service, outInterval: $outInterval, segmentonkeyonly: $segmentonkeyonly, goptime: $goptime, nogoptime: $nogoptime, fixpadding: $fixpadding, freqEs15: $freqEs15, stream: $stream, videoedited: $videoedited, usepicorder: $usepicorder, myth: $myth, nomyth: $nomyth, wtvconvertfix: $wtvconvertfix, wtvmpeg2: $wtvmpeg2, program_number: $program_number, autoprogram: $autoprogram, multiprogram: $multiprogram, streamtype: $streamtype, hauppauge: $hauppauge, mp4vidtrack: $mp4vidtrack, noautotimeref: $noautotimeref, noscte20: $noscte20, webvttcss: $webvttcss, analyzevideo: $analyzevideo, timestampMap: $timestampMap, nolevdist: $nolevdist, minlevdist: $minlevdist, maxlevdist: $maxlevdist, chapters: $chapters, bom: $bom, nobom: $nobom, encoder: $encoder, nofontcolor: $nofontcolor, nohtmlescape: $nohtmlescape, notypesetting: $notypesetting, trim: $trim, defaultcolor: $defaultcolor, sentencecap: $sentencecap, capFile: $capFile, kf: $kf, profanityFile: $profanityFile, splitbysentence: $splitbysentence, datets: $datets, sects: $sects, latrusmap: $latrusmap, xds: $xds, lf: $lf, df: $df, autodash: $autodash, xmltv: $xmltv, xmltvliveinterval: $xmltvliveinterval, xmltvoutputinterval: $xmltvoutputinterval, xmltvonlycurrent: $xmltvonlycurrent, sem: $sem, dvblang: $dvblang, mkvlang: $mkvlang, ocrlang: $ocrlang, quant: $quant, oem: $oem, bufferinput: $bufferinput, nobufferinput: $nobufferinput, buffersize: $buffersize, koc: $koc, dru: $dru, norollup: $norollup, rollUp: $rollUp, delay: $delay, startat: $startat, endat: $endat, codec: $codec, nocodec: $nocodec, startcreditstext: $startcreditstext, startcreditsnotbefore: $startcreditsnotbefore, startcreditsnotafter: $startcreditsnotafter, startcreditsforatleast: $startcreditsforatleast, startcreditsforatmost: $startcreditsforatmost, endcreditstext: $endcreditstext, endcreditsforatleast: $endcreditsforatleast, endcreditsforatmost: $endcreditsforatmost, tpage: $tpage, tpagesAll: $tpagesAll, teletext: $teletext, noteletext: $noteletext, hardsubx: $hardsubx, tickertext: $tickertext, ocrMode: $ocrMode, subcolor: $subcolor, minSubDuration: $minSubDuration, detectItalics: $detectItalics, confThresh: $confThresh, whiteThresh: $whiteThresh, splitMode: $splitMode, hcc: $hcc, psm: $psm, spupngFont: $spupngFont, spupngItalicsFont: $spupngItalicsFont, forceflush: $forceflush, screenfuls: $screenfuls, unixts: $unixts, ucla: $ucla, nospupngocr: $nospupngocr, listTracks: $listTracks, outputField: $outputField, cc2: $cc2, tverbose: $tverbose, customtxt: $customtxt, ttxtforcelatin: $ttxtforcelatin)';
   }
 
   @override
@@ -955,6 +962,7 @@ class SettingsModel {
         other.endcreditsforatleast == endcreditsforatleast &&
         other.endcreditsforatmost == endcreditsforatmost &&
         other.tpage == tpage &&
+        other.tpagesAll == tpagesAll &&
         other.teletext == teletext &&
         other.noteletext == noteletext &&
         other.hardsubx == hardsubx &&
@@ -1070,6 +1078,7 @@ class SettingsModel {
         endcreditsforatleast.hashCode ^
         endcreditsforatmost.hashCode ^
         tpage.hashCode ^
+        tpagesAll.hashCode ^
         teletext.hashCode ^
         noteletext.hashCode ^
         hardsubx.hashCode ^

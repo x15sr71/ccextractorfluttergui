@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ccxgui/bloc/settings_bloc/settings_bloc.dart';
 import 'package:ccxgui/models/settings_model.dart';
 import 'package:ccxgui/repositories/settings_repository.dart';
+import 'package:ccxgui/screens/settings/components/custom_textfield.dart';
 import 'package:ccxgui/screens/settings/input_settings.dart';
 
 /// Keeps settings in memory: widget tests have no path_provider plugin.
@@ -47,8 +48,9 @@ Future<SettingsBloc> pumpScreen(WidgetTester tester, Widget screen) async {
 }
 
 /// Scrolls the settings list to the tile titled [title].
-Future<Finder> showTile(WidgetTester tester, String title) async {
-  final tile = find.widgetWithText(ListTile, title);
+Future<Finder> showTile(WidgetTester tester, String title,
+    {Type type = ListTile}) async {
+  final tile = find.widgetWithText(type, title);
   await tester.scrollUntilVisible(
     tile,
     200,
@@ -66,8 +68,19 @@ Future<void> toggle(WidgetTester tester, String title) async {
   await tester.pumpAndSettle();
 }
 
-List<String> params(SettingsBloc bloc) => SettingsRepository()
-    .getParamsList((bloc.state as CurrentSettingsState).settingsModel);
+Future<void> enterText(WidgetTester tester, String title, String text) async {
+  final field = await showTile(tester, title, type: CustomTextField);
+  await tester.enterText(
+      find.descendant(of: field, matching: find.byType(TextFormField)), text);
+  await tester.testTextInput.receiveAction(TextInputAction.done);
+  await tester.pumpAndSettle();
+}
+
+SettingsModel model(SettingsBloc bloc) =>
+    (bloc.state as CurrentSettingsState).settingsModel;
+
+List<String> params(SettingsBloc bloc) =>
+    SettingsRepository().getParamsList(model(bloc));
 
 void main() {
   testWidgets('analyze video and WebVTT timestamp map switches emit flags',
@@ -80,5 +93,34 @@ void main() {
     await toggle(tester, 'WebVTT timestamp map');
 
     expect(params(bloc), containsAll(['--analyzevideo', '--timestamp-map']));
+  });
+
+  test('--tpage is repeated once per page, never comma-joined', () {
+    final repository = SettingsRepository();
+    expect(repository.getParamsList(SettingsModel(tpage: '888')),
+        containsAllInOrder(['--tpage', '888']));
+    final pages = repository.getParamsList(SettingsModel(tpage: '891, 892,'));
+    expect(pages.where((p) => p == '--tpage').length, 2);
+    expect(pages, containsAllInOrder(['--tpage', '891', '--tpage', '892']));
+    expect(pages, isNot(contains('891, 892,')));
+  });
+
+  testWidgets('several teletext pages, or all of them, never both',
+      (tester) async {
+    final bloc = await pumpScreen(tester, InputSettingsScreen());
+
+    await enterText(tester, 'Teletext page', '891,892');
+    expect(model(bloc).tpage, '891,892');
+    expect(
+        params(bloc), containsAllInOrder(['--tpage', '891', '--tpage', '892']));
+
+    await toggle(tester, 'All teletext pages');
+    expect(model(bloc).tpage, '');
+    expect(params(bloc), contains('--tpages-all'));
+    expect(params(bloc), isNot(contains('--tpage')));
+
+    await enterText(tester, 'Teletext page', '888');
+    expect(model(bloc).tpagesAll, false);
+    expect(params(bloc), isNot(contains('--tpages-all')));
   });
 }
