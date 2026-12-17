@@ -36,13 +36,11 @@ class SettingsRepository {
     try {
       final String settings = await file.readAsString();
       // This checks if the file is in a valid json format
-      Map<String, dynamic> data = jsonDecode(settings);
-      for (var item in SettingsModel().toJson().keys) {
-        // This checks if all the keys from settings mode (put in a seperate list in contants file), exists or not.
-        // If not, exception is thrown and default settings are written.
-        if (!data.containsKey(item)) {
-          throw Exception('Setting key not found');
-        }
+      final Map<String, dynamic> saved = jsonDecode(settings);
+      final Map<String, dynamic> data = withDefaults(saved);
+      if (data.length != saved.length) {
+        // A newer version added settings: keep the user's, store the new defaults.
+        await file.writeAsString(jsonEncode(data));
       }
       // This checks if all the values are of the intended datatype, by setting the current data to a settingsModel object
       try {
@@ -58,6 +56,11 @@ class SettingsRepository {
       return false;
     }
   }
+
+  /// [saved] with every setting it lacks filled in from the defaults, so an
+  /// update that adds settings doesn't reset the ones the user already chose.
+  static Map<String, dynamic> withDefaults(Map<String, dynamic> saved) =>
+      {...SettingsModel().toJson(), ...saved};
 
   List<String> getParamsList(SettingsModel settings, {String filePath = ''}) {
     List<String> paramsList = [];

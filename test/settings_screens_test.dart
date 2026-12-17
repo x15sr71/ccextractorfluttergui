@@ -1,4 +1,8 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -182,5 +186,37 @@ void main() {
     final named = inputFormats
         .where((format) => !{'auto/default', 'es', 'ps'}.contains(format));
     expect(pickableExtensions, containsAll(named));
+  });
+
+  test('saved settings survive an update that adds new ones', () {
+    final saved = SettingsModel(append: true, tpage: '888').toJson()
+      ..remove('tpagesAll')
+      ..remove('reportFormat');
+    final upgraded =
+        SettingsModel.fromJson(SettingsRepository.withDefaults(saved));
+    expect(upgraded.append, true);
+    expect(upgraded.tpage, '888');
+    expect(upgraded.tpagesAll, false);
+    expect(upgraded.reportFormat, 'auto/default');
+  });
+
+  test('checkValidJSON keeps the user\'s settings when keys are missing',
+      () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final dir = await Directory.systemTemp.createTemp('ccxgui');
+    addTearDown(() => dir.delete(recursive: true));
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+            const MethodChannel('plugins.flutter.io/path_provider'),
+            (call) async => dir.path);
+    final saved = SettingsModel(append: true).toJson()..remove('tpagesAll');
+    final config = File('${dir.path}/config.json')
+      ..writeAsStringSync(jsonEncode(saved));
+
+    expect(await SettingsRepository().checkValidJSON(), true);
+
+    final stored = jsonDecode(config.readAsStringSync());
+    expect(stored['append'], true);
+    expect(stored['tpagesAll'], false);
   });
 }
